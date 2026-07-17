@@ -1,0 +1,13 @@
+.env
+secrets/
+output/
+*.pyc
+__pycache__/
+.venv/
+venv/
+*.mp4
+*.mp3
+*.wav
+.DS_Store
+youtube_token.json
+client_secret.json
