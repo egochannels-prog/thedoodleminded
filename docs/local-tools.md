@@ -8,7 +8,7 @@ These tools are for later long-form work: Kokoro CPU narration, faster-whisper w
 |------|------|---------|
 | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) via `kokoro==0.9.4` | Local CPU narration | Apache-2.0 |
 | `espeak-ng` | Kokoro/misaki fallback for out-of-dictionary English | GPL-3.0 (system package) |
-| `faster-whisper==1.2.1` | CPU word timestamps (`device="cpu"`, `compute_type="int8"`) | MIT |
+| `faster-whisper==1.2.1` with `av==18.1.1` | CPU word timestamps (`device="cpu"`, `compute_type="int8"`). PyAV 19 breaks 1.2.1 audio decode, so `av` is pinned below 19. | MIT |
 | DejaVu Sans, Liberation Sans, Noto Sans | Caption fonts for libass burn-in | Bitstream Vera / OFL-style distro fonts |
 | FFmpeg with `subtitles`/`ass`, `loudnorm`, `ebur128` | Caption burn-in and loudness | already required |
 

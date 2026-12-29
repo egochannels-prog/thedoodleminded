@@ -6,4 +6,6 @@ kokoro==0.9.4
 misaki[en]==0.9.4
 soundfile==0.14.0
 faster-whisper==1.2.1
+# PyAV 19 dropped av.open(metadata_errors=...), which faster-whisper 1.2.1 still passes.
+av==18.1.1
 numpy>=1.26.0

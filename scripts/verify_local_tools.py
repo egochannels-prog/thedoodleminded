@@ -151,7 +151,7 @@ def check_ffmpeg_burn_and_loudness(wav_path: Path) -> None:
     plain = run(
         [
             ffmpeg, "-y", "-f", "lavfi", "-i", "color=c=black:s=640x360:d=2",
-            "-f", "lavfi", "-i", f"sine=frequency=440:duration=2",
+            "-f", "lavfi", "-i", "sine=frequency=440:duration=2",
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest",
             str(plain_path),
         ]

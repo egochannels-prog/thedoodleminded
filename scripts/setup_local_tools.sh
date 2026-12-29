@@ -58,6 +58,7 @@ if need_cmd apt-get; then
     libsndfile1 \
     "python${PY_VER}-venv" \
     python3-pip
+  fc-cache -f >/dev/null
 else
   echo "apt-get not found. Install espeak-ng, FFmpeg (libass), and caption fonts yourself, then re-run." >&2
 fi
@@ -80,10 +81,15 @@ echo "==> Installing Kokoro and faster-whisper"
 python -m pip install -r "$ROOT/requirements-local.txt"
 
 echo "==> Ensuring spaCy English model used by Kokoro G2P"
-python -m spacy download en_core_web_sm
+if python -c "import spacy.util, sys; sys.exit(0 if spacy.util.is_package('en_core_web_sm') else 1)"; then
+  echo "en_core_web_sm already installed"
+else
+  python -m spacy download en_core_web_sm
+fi
 
 echo "==> Checking caption font: ${CAPTION_FONT_NAME}"
-if ! fc-list : family | grep -Fqi "$CAPTION_FONT_NAME"; then
+FONT_FAMILIES="$(fc-list : family)"
+if ! grep -Fqi "$CAPTION_FONT_NAME" <<<"$FONT_FAMILIES"; then
   echo "Caption font '${CAPTION_FONT_NAME}' was not found after install." >&2
   exit 1
 fi
