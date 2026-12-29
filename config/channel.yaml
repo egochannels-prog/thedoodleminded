@@ -18,7 +18,10 @@ content:
 schedule:
   long_form:
     interval_days: 3
-    duration_minutes: [8, 12]
+    duration_minutes: [25, 30]
+    spoken_words: [3900, 4400]
+    chapters: [10, 12]
+    words_per_minute: 150
     publish_hour_utc: 18
   shorts:
     daily: true
