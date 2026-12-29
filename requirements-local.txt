@@ -1,0 +1,9 @@
+# Local CPU tools for long-form narration and captions.
+# Install with scripts/setup_local_tools.sh (CPU torch is installed first).
+# The current pipeline still uses Edge TTS from requirements.txt as a later fallback.
+
+kokoro==0.9.4
+misaki[en]==0.9.4
+soundfile==0.14.0
+faster-whisper==1.2.1
+numpy>=1.26.0
