@@ -11,3 +11,11 @@ venv/
 .DS_Store
 youtube_token.json
 client_secret.json
+# Local model caches (weights stay out of git)
+.cache/
+hf_cache/
+huggingface/
+models/
+*.safetensors
+*.onnx
+
