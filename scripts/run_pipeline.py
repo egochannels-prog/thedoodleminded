@@ -80,9 +80,10 @@ def run(video_type: str = "short", topic: str | None = None, script_only: bool =
     from scripts.telegram_notify import send_review_request
     from scripts.youtube_upload import save_pending, upload_video
 
-    images = generate_scene_images(script_data["scenes"], run_id)
-    audio = generate_voice(script_data["script"], run_id)
-    video = assemble_video(images, audio, run_id, video_type)
+    beats = script_data.get("beats") or script_data.get("scenes") or []
+    images = generate_scene_images(beats, run_id, video_type=video_type)
+    audio = generate_voice(script_data["script"], run_id, beats=beats)
+    video = assemble_video(images, audio, run_id, video_type, script_data=script_data)
 
     video_id = None
     token_file = Path(env("YOUTUBE_TOKEN_FILE", "secrets/youtube_token.json"))

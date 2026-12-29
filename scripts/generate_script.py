@@ -267,21 +267,82 @@ def _visual(beat_text: str, cfg: dict) -> str:
     )
 
 
-def _split_beats(script: str, cfg: dict) -> list[dict]:
-    words = script.split()
-    beats = []
-    size = 40
-    for i in range(0, len(words), size):
-        chunk = " ".join(words[i : i + size]).strip()
-        if not chunk:
+def _chunk_spoken(text: str, target_words: int = 38, max_words: int = 48) -> list[str]:
+    """Split spoken copy into beats that land near 12–20 seconds at 150 wpm."""
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text or "") if s.strip()]
+    if not sentences:
+        words = (text or "").split()
+        return [" ".join(words[i : i + target_words]) for i in range(0, len(words), target_words) if words[i : i + target_words]]
+
+    chunks: list[str] = []
+    current: list[str] = []
+    current_words = 0
+    for sentence in sentences:
+        words = sentence.split()
+        if current and current_words + len(words) > max_words:
+            chunks.append(" ".join(current).strip())
+            current = []
+            current_words = 0
+        if len(words) > max_words:
+            if current:
+                chunks.append(" ".join(current).strip())
+                current = []
+                current_words = 0
+            for i in range(0, len(words), target_words):
+                piece = " ".join(words[i : i + target_words]).strip()
+                if piece:
+                    chunks.append(piece)
             continue
-        beats.append(
-            {
-                "n": len(beats) + 1,
-                "narration": chunk,
-                "visual": _visual(chunk, cfg),
-            }
-        )
+        current.append(sentence)
+        current_words += len(words)
+        if current_words >= target_words:
+            chunks.append(" ".join(current).strip())
+            current = []
+            current_words = 0
+    if current:
+        tail = " ".join(current).strip()
+        if chunks and len(tail.split()) < 18:
+            chunks[-1] = f"{chunks[-1]} {tail}".strip()
+        else:
+            chunks.append(tail)
+    return [c for c in chunks if c]
+
+
+def _split_beats(script: str, cfg: dict, script_data: dict | None = None) -> list[dict]:
+    beats = []
+    pieces: list[tuple[int | None, str]] = []
+    data = script_data or {}
+    hook = (data.get("hook") or "").strip()
+    chapters = data.get("chapters") or []
+    if chapters:
+        if hook:
+            pieces.append((1, hook))
+        for chapter in chapters:
+            narration = (chapter.get("narration") or "").strip()
+            if narration:
+                pieces.append((int(chapter.get("n") or len(pieces) + 1), narration))
+    else:
+        pieces.append((None, script))
+
+    for chapter_n, text in pieces:
+        for chunk in _chunk_spoken(text):
+            beats.append(
+                {
+                    "n": len(beats) + 1,
+                    "narration": chunk,
+                    "visual": _visual(chunk, cfg),
+                    "chapter": chapter_n,
+                }
+            )
+    # Keep the open near the 12–20s visual cadence when the hook is only a sentence.
+    if len(beats) >= 2 and len(beats[0]["narration"].split()) < 28:
+        merged = f"{beats[0]['narration']} {beats[1]['narration']}".strip()
+        beats[1]["narration"] = merged
+        beats[1]["visual"] = _visual(merged, cfg)
+        beats[1]["chapter"] = beats[0].get("chapter") or beats[1].get("chapter")
+        beats = beats[1:]
+        for i, beat in enumerate(beats, start=1):
+            beat["n"] = i
     return beats
 
 
@@ -556,7 +617,7 @@ def expand_thin_chapters(script_data: dict, sources: list[dict], retention: dict
     script_data["word_count"] = word_count(script_data.get("script") or "")
     script_data["duration_minutes_est"] = round(script_data["word_count"] / 150, 2)
     script_data["target_words"] = target_total
-    script_data["scenes"] = _split_beats(script_data["script"], cfg)
+    script_data["scenes"] = _split_beats(script_data["script"], cfg, script_data)
     script_data["beats"] = script_data["scenes"]
     return script_data
 

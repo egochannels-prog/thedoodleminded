@@ -13,7 +13,7 @@ cp .env.example .env   # already configured if you set up with the director
 
 ### Local tools for long-form (Kokoro, captions, loudness)
 
-A fresh machine can install the CPU narration and caption stack without changing the current Edge TTS pipeline:
+A fresh machine can install the CPU narration and caption stack used by long-form voice, captions, and assembly:
 
 ```bash
 bash scripts/setup_local_tools.sh
@@ -21,7 +21,7 @@ source .venv/bin/activate
 python scripts/verify_local_tools.py
 ```
 
-Details: [docs/local-tools.md](docs/local-tools.md). Edge TTS in `requirements.txt` stays available as a later fallback.
+Details: [docs/local-tools.md](docs/local-tools.md). Long-form narration uses Kokoro, one clip per beat. Edge TTS in `requirements.txt` stays available as a fallback.
 
 
 ### 1. Telegram chat ID

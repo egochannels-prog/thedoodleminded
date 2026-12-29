@@ -1,6 +1,6 @@
 # Local narration and caption tools
 
-These tools are for later long-form work: Kokoro CPU narration, faster-whisper word timing, burned captions, and loudness checks. The current pipeline still generates voice with Edge TTS. Do not treat this install as a voice-engine switch.
+These tools support long-form work: Kokoro CPU narration, faster-whisper word timing, burned captions, and loudness checks. Long-form `scripts/generate_voice.py` uses Kokoro first and keeps Edge TTS as a fallback.
 
 ## What gets installed
 
@@ -32,6 +32,6 @@ Caption burn-in should use:
 - family: `DejaVu Sans`
 - file: `/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf`
 
-Later mixing should normalize program loudness to about **-14 LUFS**. This install only confirms that FFmpeg can run `loudnorm` and `ebur128`.
+Assembly normalizes program loudness to about **-14 LUFS**. This install confirms that FFmpeg can run `loudnorm` and `ebur128`.
 
 Verification writes short clips under `output/local-tools-verify/`, which is gitignored.
