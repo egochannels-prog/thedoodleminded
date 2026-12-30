@@ -2,6 +2,11 @@
 
 Automated pipeline for **@TheDoodleMinded**: psychology scripts → pencil visuals → voice → video → YouTube (private) → Telegram review.
 
+The Museum of Almost, episode 1, is a separate 6–8 minute clay choice episode.
+Story writing uses `.agents/skills/clay-choice-story/`. Packaging uses the
+MIT-licensed `.agents/skills/youtube-skill/`. Captions use the MIT-licensed
+`.agents/skills/auto-captions-skill/`. See `.agents/skills/README.md`.
+
 ## Quick start (one-time)
 
 ```bash
