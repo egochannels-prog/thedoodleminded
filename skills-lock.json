@@ -1,0 +1,21 @@
+{
+  "skills": {
+    "auto-captions-skill": {
+      "commit": "ee1c465277e74797f5268d5a0f678665c32756fe",
+      "computedHash": "f53911ec7668ee7ac149efadd89f888d0c00a62f27db2e423cce22254f726c5e",
+      "installMode": "copy",
+      "skillPath": "skills/auto-captions-skill/SKILL.md",
+      "source": "social-media-skills/auto-captions-skill",
+      "sourceType": "github"
+    },
+    "youtube-skill": {
+      "commit": "0ea92bf1ecd0096ac1bcfcb8afad5a0d25aa7748",
+      "computedHash": "2cfd9a5efb9234aba3409c00604ebc6213f8f636f0b0985a65216665bce75807",
+      "installMode": "copy",
+      "skillPath": "skills/youtube-skill/SKILL.md",
+      "source": "social-media-skills/youtube-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

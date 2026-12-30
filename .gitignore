@@ -1,6 +1,10 @@
 .env
 secrets/
 output/
+!.agents/skills/**/output/
+!.agents/skills/**/output/**
+!.cursor/skills/**/output/
+!.cursor/skills/**/output/**
 *.pyc
 __pycache__/
 .venv/
@@ -8,6 +12,8 @@ venv/
 *.mp4
 *.mp3
 *.wav
+!.agents/skills/**/*.mp4
+!.cursor/skills/**/*.mp4
 .DS_Store
 youtube_token.json
 client_secret.json
