@@ -1,0 +1,17 @@
+# CPU-only local tools for narration, captions, and transcript checks.
+# Install CPU torch first (see scripts/install_local_tools.sh), then:
+#   pip install -r requirements-local.txt
+#
+# Pins:
+# - torch 2.15.x: Kokoro 0.9.4 / spaCy still need torch.jit.script, removed in 2.16
+# - av<19: faster-whisper 1.2.1 still passes metadata_errors to av.open()
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.15.0+cpu
+kokoro==0.9.4
+soundfile==0.14.0
+faster-whisper==1.2.1
+av==18.1.1
+numpy==2.6.0
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
